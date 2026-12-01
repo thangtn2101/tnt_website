@@ -4,9 +4,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>tnt.software</title>
-  <meta name="description"
-    content="TNT đồng hành cùng doanh nghiệp trong hành trình chuyển đổi số — website, ứng dụng di động và giải pháp phần mềm được thiết kế riêng." />
+  <title>Gói thiết kế website và phần mềm | TNT Software</title>
+  <meta name="description" content="So sánh các gói Cơ bản, Nâng cao và VIP++ để chọn giải pháp thiết kế website và phần mềm phù hợp cho doanh nghiệp." />
+  <link rel="canonical" href="https://tnt.software/services/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TNT Software" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Gói thiết kế website và phần mềm | TNT Software" />
+  <meta property="og:description" content="So sánh các gói Cơ bản, Nâng cao và VIP++ để chọn giải pháp thiết kế website và phần mềm phù hợp cho doanh nghiệp." />
+  <meta property="og:url" content="https://tnt.software/services/" />
+  <meta property="og:image" content="https://tnt.software/my-favicon/web-app-manifest-512x512.png" />
+  <meta property="og:image:alt" content="TNT Software" />
+  <meta name="twitter:card" content="summary" />
 
   <link rel="icon" type="image/png" href="/my-favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/my-favicon/favicon.svg" />
@@ -38,8 +47,8 @@
       <a href="/" class="navbar__logo">tnt.</a>
 
       <nav class="navbar__menu" aria-label="Main">
-        <a class="navbar__link" href="/" data-i18n="nav.1">Home</a>
-        <a class="navbar__link" href="/about" data-i18n="nav.2">Về TNT</a>
+        <a class="navbar__link" href="/" data-i18n="nav.1">Trang chủ</a>
+        <a class="navbar__link" href="/about/" data-i18n="nav.2">Về TNT</a>
         <a class="navbar__link is-active" href="#pricing" data-i18n="nav.3">Gói dịch vụ</a>
       </nav>
 
@@ -54,9 +63,10 @@
     </div>
 
     <div class="navbar__mobile-panel">
-      <a href="/" data-i18n="nav.1">Home</a>
-      <a href="/about" data-i18n="nav.2">Về TNT</a>
+      <a href="/" data-i18n="nav.1">Trang chủ</a>
+      <a href="/about/" data-i18n="nav.2">Về TNT</a>
       <a href="#pricing" data-i18n="nav.3">Gói dịch vụ</a>
+      <a href="/contact.html" data-i18n="nav.button">Liên hệ</a>
     </div>
   </nav>
 
@@ -66,7 +76,7 @@
       <div class="container" style="max-width: 1100px;">
         
         <div class="section-head reveal text-center">
-          <h2 class="massive-text-small" data-i18n="pricing.headline">CHỌN GÓI PHÙ HỢP</h2>
+          <h1 class="massive-text-small" data-i18n="pricing.headline">CHỌN GÓI PHÙ HỢP</h1>
           <p class="section-sub mx-auto" data-i18n="pricing.sub">Minh bạch, linh hoạt và có thể nâng cấp bất cứ lúc nào.</p>
         </div>
 
@@ -285,7 +295,7 @@
               </div>
               <div>
                 <p class="contact__info-label" data-i18n="contact.emailLabel">Email</p>
-                <p class="contact__info-value">thangn.tran2101@gmail.com</p>
+                <a class="contact__info-value" href="mailto:thangn.tran2101@gmail.com">thangn.tran2101@gmail.com</a>
               </div>
             </div>
 
@@ -305,7 +315,7 @@
               </div>
               <div>
                 <p class="contact__info-label" data-i18n="contact.phoneLabel">Điện thoại</p>
-                <p class="contact__info-value">+84 773 834 602</p>
+                <a class="contact__info-value" href="tel:+84773834602">+84 773 834 602</a>
               </div>
             </div>
 
@@ -365,7 +375,7 @@
           </div>
 
           <!-- Cột Form Liên hệ (Bên phải - Card Trắng) -->
-          <form class="contact__form reveal reveal-delay-1" data-contact-form novalidate>
+          <form class="contact__form reveal reveal-delay-1" data-contact-form method="post" novalidate>
             <div class="form-field">
               <label for="name" data-i18n="contact.form.name">Tên</label>
               <input type="text" id="name" name="name" data-required data-i18n-placeholder="contact.form.namePh"
@@ -380,7 +390,7 @@
             </div>
             <div class="form-field">
               <label for="package" data-i18n="contact.form.packageLabel">Gói quan tâm</label>
-              <select id="package" name="package" data-required>
+              <select id="package" name="package">
                 <option value="advice" data-i18n="contact.form.packageAdvice">Cần Tư Vấn</option>
                 <option value="basic" data-i18n="contact.form.packageBasic">Gói Cơ bản</option>
                 <option value="pro" data-i18n="contact.form.packagePro">Gói Nâng cao</option>
@@ -393,9 +403,11 @@
                 placeholder="Hãy kể cho chúng tôi về dự án của bạn..."></textarea>
               <p class="form-field__error" data-i18n="contact.form.errorRequired">Vui lòng điền đầy đủ thông tin.</p>
             </div>
-            <button type="submit" class="btn btn-primary contact-form__submit" data-form-submit
+            <div data-contact-captcha></div>
+            <noscript><p>Vui lòng liên hệ qua email hoặc điện thoại nếu JavaScript bị tắt.</p></noscript>
+            <button type="submit" disabled class="btn btn-primary contact-form__submit" data-form-submit
               data-i18n="contact.form.submit">Gửi lời nhắn</button>
-            <div class="contact-form__status" data-form-status></div>
+            <div class="contact-form__status" data-form-status role="status"></div>
           </form>
         </div>
       </div>
@@ -414,10 +426,10 @@
         <div>
           <h4 data-i18n="footer.linksTitle">Liên kết</h4>
           <div class="footer__links">
-            <a href="/" data-i18n="nav.1">Home</a>
-            <a href="/about" data-i18n="nav.2">Về TNT</a>
+            <a href="/" data-i18n="nav.1">Trang chủ</a>
+            <a href="/about/" data-i18n="nav.2">Về TNT</a>
             <a href="#pricing" data-i18n="nav.3">Gói dịch vụ</a>
-            <a href="#contact" data-i18n="nav.button">Liên hệ</a>
+            <a href="/contact.html" data-i18n="nav.button">Liên hệ</a>
           </div>
         </div>
         <div>
@@ -449,17 +461,12 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-  <script>
-    (function () {
-      emailjs.init("FRDPJnoDQPA7Q2tEy");
-    })();
-  </script>
-
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-  <script src="../js/data/translations.js"></script>
-  <script src="../js/i18n.js"></script>
-  <script src="../js/main.js"></script>
+  <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script defer src="../js/data/translations.js"></script>
+  <script defer src="../js/i18n.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script defer src="../js/contact-config.js"></script>
+  <script defer src="../js/main.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 
 </body>

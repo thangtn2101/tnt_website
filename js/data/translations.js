@@ -150,7 +150,9 @@ const TRANSLATIONS = {
         packageBasic: "Gói Cơ bản",
         packagePro: "Gói Nâng cao",
         packageVip: "VIP++",
-        errorSystem: "Có lỗi xảy ra, vui lòng thử lại sau."
+        errorSystem: "Có lỗi xảy ra, vui lòng thử lại sau.",
+        captchaRequired: "Vui lòng xác minh reCAPTCHA trước khi gửi.",
+        captchaUnavailable: "Không thể tải reCAPTCHA. Vui lòng tải lại trang hoặc liên hệ qua email hoặc điện thoại."
       },
     },
     footer: {
@@ -351,7 +353,9 @@ const TRANSLATIONS = {
         packageBasic: "Basic Package",
         packagePro: "Advanced Package",
         packageVip: "VIP++",
-        errorSystem: "An error occurred, please try again later."
+        errorSystem: "An error occurred, please try again later.",
+        captchaRequired: "Please complete the reCAPTCHA before submitting.",
+        captchaUnavailable: "reCAPTCHA could not load. Please reload the page or contact us by email or phone."
       },
     },
     footer: {

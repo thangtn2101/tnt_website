@@ -913,14 +913,14 @@
 }
 
 /* Trạng thái ẩn: Chỉ trượt xuống, KHÔNG dùng scale để tránh lỗi giật bounding-box */
-.pricing__grid .reveal {
+.reveal-enabled .pricing__grid .reveal {
   opacity: 0;
   transform: translateY(50px);
   filter: blur(12px);
 }
 
 /* Trạng thái hiện ra khi scroll tới */
-.pricing__grid .reveal.is-visible {
+.reveal-enabled .pricing__grid .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);

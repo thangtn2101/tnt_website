@@ -20,8 +20,12 @@
   }
 
   function getInitialLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && SUPPORTED.includes(saved)) return saved;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (SUPPORTED.includes(saved)) return saved;
+    } catch {
+      // The language switch still works when browser storage is unavailable.
+    }
     return DEFAULT_LANG;
   }
 
@@ -52,11 +56,13 @@
   }
 
   function setLanguage(lang) {
-    if (!SUPPORTED.includes(lang) || lang === currentLang) {
-      if (!SUPPORTED.includes(lang)) return;
-    }
+    if (!SUPPORTED.includes(lang) || lang === currentLang) return;
     currentLang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Keep the current selection for this page.
+    }
     applyStaticTranslations(lang);
     document.dispatchEvent(new CustomEvent("tnt:languagechange", { detail: { lang, dict: TRANSLATIONS[lang] } }));
   }

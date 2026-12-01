@@ -7,6 +7,10 @@
   background: var(--bg-black);
 }
 
+#contact.contact--page {
+  padding-top: calc(var(--nav-h) + var(--sp-7));
+}
+
 /* ================= HIỆU ỨNG NỀN AMBIENT BONG BÓNG BAY LƯỢN ================= */
 .contact__ambient {
   position: absolute;
@@ -281,6 +285,11 @@
   transform: none;
   height: auto;
   padding: 14px 16px;
+}
+
+.contact-form__status.is-error {
+  background: #fff5f7;
+  color: #9f2449;
 }
 
 /* Style cho thẻ Select */

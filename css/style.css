@@ -182,7 +182,7 @@ section[data-theme="dark"] .eyebrow {
   text-align: center;
 }
 
-.section-head h2 {
+.section-head :is(h1, h2) {
   font-size: clamp(32px, 5vw, 52px);
 }
 
@@ -240,7 +240,7 @@ section[data-theme="light"] {
 /* ==========================================================================
    Reveal-on-scroll (JS toggles .is-visible via IntersectionObserver)
    ========================================================================== */
-.reveal {
+.reveal-enabled .reveal {
   opacity: 0;
   transform: translateY(28px) scale(0.985);
   filter: blur(6px);
@@ -248,7 +248,7 @@ section[data-theme="light"] {
   will-change: opacity, transform, filter;
 }
 
-.reveal.is-visible {
+.reveal-enabled .reveal.is-visible {
   opacity: 1;
   transform: none;
   filter: blur(0);

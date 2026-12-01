@@ -84,10 +84,7 @@
     const items = document.querySelectorAll(".reveal");
     if (!items.length) return;
 
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -101,6 +98,7 @@
       { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
     );
 
+    document.documentElement.classList.add("reveal-enabled");
     items.forEach((el) => observer.observe(el));
   }
 
@@ -189,126 +187,157 @@
     window.addEventListener("resize", update);
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Contact form — lightweight client-side validation + success state   */
-  /* ------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------ */
-  /* Contact form — Lightweight validation + EmailJS Integration         */
-  /* ------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------ */
-  /* Contact form — Lightweight validation + EmailJS Integration         */
-  /* ------------------------------------------------------------------ */
   function initContactForm() {
     const form = document.querySelector("[data-contact-form]");
     if (!form) return;
 
     const status = form.querySelector("[data-form-status]");
     const submitBtn = form.querySelector("[data-form-submit]");
-    const packageSelect = document.getElementById("package");
+    const captcha = form.querySelector("[data-contact-captcha]");
+    const packageSelect = form.elements.package;
+    const fields = form.querySelectorAll("[data-required]");
+    const getCopy = () => TRANSLATIONS[window.TNT_I18N.getLang()].contact.form;
+    let widget;
+    let sending = false;
+    let statusKey;
+    let statusIsError;
 
-    // 1. Tự động chọn gói khi khách click từ section Pricing
-    document.querySelectorAll("[data-package]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (packageSelect) {
-          packageSelect.value = btn.getAttribute("data-package");
-        }
-      });
-    });
-
-    // 2. Hàm kiểm tra định dạng lấy lỗi từ biến dict (ngôn ngữ hiện tại)
-    function validateEmailOrPhone(value, dict) {
-      const trimmedValue = value.trim();
-      const isNumeric = /^\d+$/.test(trimmedValue);
-
-      if (isNumeric) {
-        const phoneRegex = /^0\d{9}$/;
-        if (!phoneRegex.test(trimmedValue)) {
-          return { isValid: false, message: dict.contact.form.errorPhone };
-        }
-      } else {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(trimmedValue)) {
-          return { isValid: false, message: dict.contact.form.errorEmail };
-        }
-      }
-      return { isValid: true };
+    function showStatus(key, isError = true) {
+      statusKey = key;
+      statusIsError = isError;
+      status.textContent = getCopy()[key];
+      status.classList.toggle("is-error", isError);
+      status.classList.add("is-visible");
     }
 
-    // 3. Xử lý gửi Form
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let valid = true;
+    document.addEventListener("tnt:languagechange", () => {
+      if (status.classList.contains("is-visible")) showStatus(statusKey, statusIsError);
+      if (sending) submitBtn.textContent = getCopy().sending;
+    });
 
-      // Lấy bộ dịch theo ngôn ngữ hiện tại (VI hoặc EN)
-      const dict = TRANSLATIONS[window.TNT_I18N.getLang()];
+    document.querySelectorAll("[data-package]").forEach((link) => {
+      link.addEventListener("click", () => {
+        packageSelect.value = link.dataset.package;
+      });
+    });
 
-      // Validation
-      form.querySelectorAll("[data-required]").forEach((field) => {
+    fields.forEach((field) => {
+      field.addEventListener("input", () => field.closest(".form-field").classList.remove("has-error"));
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending || widget === undefined) return;
+
+      status.classList.remove("is-visible");
+      const copy = getCopy();
+      let firstInvalid;
+      fields.forEach((field) => {
+        const value = field.value.trim();
         const wrapper = field.closest(".form-field");
-        const errorMsg = wrapper.querySelector(".form-field__error");
-
-        if (!field.value.trim()) {
-          valid = false;
-          wrapper.classList.add("has-error");
-          errorMsg.textContent = dict.contact.form.errorRequired; // Gắn text lỗi required
-        } else if (field.id === "reach") {
-          const check = validateEmailOrPhone(field.value, dict); // Truyền dict vào để lấy lỗi
-          if (!check.isValid) {
-            valid = false;
-            wrapper.classList.add("has-error");
-            errorMsg.textContent = check.message;
-          } else {
-            wrapper.classList.remove("has-error");
+        let error;
+        if (!value) {
+          error = copy.errorRequired;
+        } else if (field.name === "reach") {
+          if (/^\d+$/.test(value)) {
+            if (!/^0\d{9}$/.test(value)) error = copy.errorPhone;
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            error = copy.errorEmail;
           }
-        } else {
-          wrapper.classList.remove("has-error");
+        }
+        wrapper.classList.toggle("has-error", Boolean(error));
+        if (error) {
+          wrapper.querySelector(".form-field__error").textContent = error;
+          firstInvalid ??= field;
         }
       });
 
-      if (!valid) return;
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
 
+      const token = window.grecaptcha.getResponse(widget);
+      if (!token) {
+        showStatus("captchaRequired");
+        captcha.querySelector("iframe")?.focus();
+        return;
+      }
+
+      sending = true;
       submitBtn.disabled = true;
-      const originalLabel = submitBtn.textContent;
-      submitBtn.textContent = dict.contact.form.sending || "Đang gửi...";
+      submitBtn.textContent = copy.sending;
+      const name = form.elements.name.value.trim();
 
-      // Gửi data qua EmailJS
-      const selectedPackageName = packageSelect.options[packageSelect.selectedIndex].text;
-      const emailValue = document.getElementById("reach").value.trim();
-
-      emailjs.send("service_u43d1tp", "template_s1tq3lh", {
-        title: document.getElementById("name").value,
-        cus_name: document.getElementById("name").value,
-        cus_email: emailValue,
-        package_name: selectedPackageName,
-        message: document.getElementById("message").value,
-      })
-        .then(function (response) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalLabel;
-          status.textContent = dict.contact.form.success || "Đã gửi thành công!";
-          status.style.backgroundColor = "var(--gradient-soft)";
-          status.style.color = "var(--text-primary)";
-          status.classList.add("is-visible");
-
-          document.getElementById("contactForm").reset();
-          setTimeout(() => status.classList.remove("is-visible"), 5000);
-        }, function (error) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalLabel;
-          status.textContent = dict.contact.form.errorSystem;
-          status.style.backgroundColor = "#fff5f7";
-          status.style.color = "#e0507a";
-          status.classList.add("is-visible");
-
-          console.log("FAILED...", error);
-          setTimeout(() => status.classList.remove("is-visible"), 5000);
-        });
+      try {
+        await window.emailjs.send("service_u43d1tp", "template_s1tq3lh", {
+          title: name,
+          cus_name: name,
+          cus_email: form.elements.reach.value.trim(),
+          package_name: packageSelect.selectedOptions[0].text,
+          message: form.elements.message.value.trim(),
+          "g-recaptcha-response": token,
+        }, "FRDPJnoDQPA7Q2tEy");
+        form.reset();
+        showStatus("success", false);
+      } catch {
+        showStatus("errorSystem");
+      } finally {
+        window.grecaptcha.reset(widget);
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = getCopy().submit;
+      }
     });
 
-    // Clear error khi khách đang nhập
-    form.querySelectorAll("[data-required]").forEach((field) => {
-      field.addEventListener("input", () => field.closest(".form-field").classList.remove("has-error"));
-    });
+    function captchaUnavailable() {
+      showStatus("captchaUnavailable");
+    }
+
+    function loadCaptcha() {
+      const siteKey = window.TNT_RECAPTCHA_SITE_KEY?.trim();
+      if (!siteKey || !window.emailjs) {
+        captchaUnavailable();
+        return;
+      }
+
+      function renderCaptcha() {
+        try {
+          widget = window.grecaptcha.render(captcha, {
+            sitekey: siteKey,
+            size: captcha.clientWidth < 304 ? "compact" : "normal",
+            callback: () => {
+              if (statusKey === "captchaRequired" || statusKey === "captchaUnavailable") {
+                status.classList.remove("is-visible");
+              }
+            },
+            "expired-callback": () => showStatus("captchaRequired"),
+            "error-callback": () => showStatus("captchaUnavailable"),
+          });
+          submitBtn.disabled = false;
+        } catch {
+          captchaUnavailable();
+        }
+      }
+
+      window.tntRenderContactCaptcha = renderCaptcha;
+      const script = document.createElement("script");
+      script.src = "https://www.google.com/recaptcha/api.js?onload=tntRenderContactCaptcha&render=explicit";
+      script.async = true;
+      script.addEventListener("error", captchaUnavailable, { once: true });
+      document.head.append(script);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadCaptcha();
+      }, { rootMargin: "300px" });
+      observer.observe(form);
+    } else {
+      loadCaptcha();
+    }
   }
 
   /* ------------------------------------------------------------------ */
