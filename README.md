@@ -9,6 +9,6 @@
 
 ## Search Console
 
-The canonical URLs, social metadata, structured data, sitemap, and robots file use `https://tnt.software`. If the live hostname differs, update those URLs together before deploying.
+The canonical URLs, social metadata, structured data, sitemap, and robots file use `https://tnt-software.com`. If the live hostname differs, update those URLs together before deploying.
 
-Publish `sitemap.xml` and `robots.txt` at the site root. In Google Search Console, open the verified property and submit `https://tnt.software/sitemap.xml` under **Sitemaps**. [Google sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+Publish `sitemap.xml` and `robots.txt` at the site root. In Google Search Console, open the verified property and submit `https://tnt-software.com/sitemap.xml` under **Sitemaps**. [Google sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)

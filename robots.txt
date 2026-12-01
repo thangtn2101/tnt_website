@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tnt.software/sitemap.xml
+Sitemap: https://tnt-software.com/sitemap.xml
